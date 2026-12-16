@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>REBIRTH CLICKER</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#111522;--panel2:#161b2b;--stroke:#252b3e;--muted:#929bb4;--text:#f4f4ff;--cyan:#67e8f9;--purple:#a78bfa;--pink:#fb72c2;--green:#61e5a5;--gold:#ffda8a;--world-a:#152039;--world-b:#182846;--radius:18px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 48% -15%,#20274c 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:14px}button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.43;cursor:not-allowed}.app{max-width:1520px;margin:auto;padding:20px 25px 32px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:14px}.brand{display:flex;align-items:center;gap:12px;min-width:220px}.brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#8b5cf6,#2dd4bf);box-shadow:0 0 25px #8871fa55;font-size:23px}.brand h1{font:700 17px 'Space Grotesk',sans-serif;letter-spacing:1.2px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.resources{display:flex;gap:9px;justify-content:center;flex:1}.resource{min-width:116px;padding:10px 14px;border:1px solid var(--stroke);border-radius:13px;background:#111522cc;display:flex;align-items:center;gap:9px}.resource-icon{font-size:17px}.resource-label{display:block;color:var(--muted);font-size:10px}.resource-value{font-weight:800;font-variant-numeric:tabular-nums}.top-actions{display:flex;gap:8px}.icon-btn,.soft-btn{border:1px solid var(--stroke);background:var(--panel);border-radius:12px;padding:10px 12px}.icon-btn:hover,.soft-btn:hover{border-color:#6b73a0;background:var(--panel2)}.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:17px;align-items:start}.sidebar,.card{background:linear-gradient(160deg,#141827ed,#10131ded);border:1px solid var(--stroke);border-radius:var(--radius)}.sidebar{padding:14px;position:sticky;top:15px}.nav-label{font-size:10px;color:#717a96;letter-spacing:1.6px;font-weight:800;padding:9px 10px}.nav-btn{width:100%;text-align:left;border:0;background:transparent;color:#aab1c8;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:11px;margin:2px 0;font-weight:600;transition:.18s}.nav-btn span:first-child{width:20px;text-align:center}.nav-btn:hover{background:#ffffff09;color:white}.nav-btn.active{background:linear-gradient(100deg,#8b5cf629,#22d3ee12);color:#e6deff;box-shadow:inset 2px 0 #a78bfa}.side-note{margin-top:15px;padding:12px;border:1px solid #252b3e;border-radius:12px;color:var(--muted);font-size:11px;line-height:1.6}.side-note strong{color:var(--cyan);display:block;margin-bottom:4px}.main{min-width:0}.page{display:none;animation:fade .24s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;margin:2px 0 16px;gap:12px}.page-heading h2{font:700 24px 'Space Grotesk',sans-serif;margin:0}.page-heading p{color:var(--muted);margin:5px 0 0;font-size:12px}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--cyan);font-weight:800;margin-bottom:7px}.badge{display:inline-flex;align-items:center;border:1px solid var(--stroke);border-radius:99px;background:#ffffff08;padding:6px 10px;color:#bac2d9;font-size:11px}.hero{position:relative;min-height:480px;overflow:hidden;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;background:radial-gradient(ellipse at 46% 52%,var(--world-b),transparent 65%),linear-gradient(135deg,var(--world-a),#10131e 72%);transition:background .5s}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(1px)}.hero:before{width:320px;height:320px;left:25%;top:30px;background:radial-gradient(circle,#7c5cf42b,transparent 70%)}.hero:after{width:180px;height:180px;right:5%;bottom:-70px;background:radial-gradient(circle,#2dd4bf20,transparent 70%)}.hero-left,.hero-info{position:relative;z-index:1}.hero-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.hero-title h2{font:700 22px 'Space Grotesk',sans-serif;margin:0}.world-mult{color:var(--gold);font-size:12px;font-weight:700}.click-stage{height:335px;display:grid;place-items:center;position:relative}.crystal-button{width:200px;height:225px;border:0;background:transparent;position:relative;filter:drop-shadow(0 0 30px #9d7cff44);transition:transform .12s,filter .2s}.crystal-button:hover{filter:drop-shadow(0 0 40px #94efff99)}.crystal-button:active,.crystal-button.pulse{transform:scale(.91)}.crystal-svg{width:100%;height:100%;overflow:visible}.crystal-glow{position:absolute;width:135px;height:135px;left:50%;top:42%;transform:translate(-50%,-50%);border-radius:50%;background:#a78bfa35;filter:blur(28px);pointer-events:none}.click-help{text-align:center;color:#aab2cb;font-size:12px;margin-top:-3px}.click-help kbd{font:inherit;color:#e5ddff;border:1px solid #555a77;border-radius:5px;padding:2px 5px}.hero-info{align-self:start;border:1px solid #ffffff13;background:#0b0e18a8;border-radius:15px;padding:15px}.hero-info h3{margin:0 0 12px;font-size:12px;color:#dfe3f6}.stat-row{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;padding:7px 0;border-bottom:1px solid #ffffff0a}.stat-row strong{color:#f4f4ff}.hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}.world-inline{color:#aab2c8;font-size:11px}.progress{height:7px;border-radius:8px;background:#ffffff12;overflow:hidden;margin-top:8px}.progress>i{height:100%;display:block;background:linear-gradient(90deg,#8b5cf6,#54e3dc);border-radius:8px;transition:width .25s}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}.quick-card{padding:15px}.quick-card strong{font:700 15px 'Space Grotesk',sans-serif;display:block;margin:7px 0 4px}.quick-card p{color:var(--muted);font-size:11px;margin:0;line-height:1.55}.quick-card .soft-btn{margin-top:12px;padding:8px 11px;font-size:11px}.card{padding:17px}.section-title{font:700 15px 'Space Grotesk',sans-serif;margin:0 0 12px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted);line-height:1.55}.grid-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item-card{border:1px solid var(--stroke);background:#ffffff04;border-radius:14px;padding:14px;min-width:0}.item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.item-title{font-weight:800}.item-desc{color:var(--muted);font-size:11px;line-height:1.5;margin:6px 0 12px}.item-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}.buy-btn,.primary-btn{border:0;border-radius:10px;padding:9px 12px;background:linear-gradient(110deg,#8b5cf6,#6855dd);font-weight:800;font-size:11px;box-shadow:0 5px 15px #8b5cf622}.buy-btn:hover,.primary-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.buy-btn.affordable{background:linear-gradient(110deg,#22b7aa,#3d9dce)}.danger-btn{border:1px solid #ff7b9355;color:#ff9daf;background:#ff7b9310;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:700}.equip-btn{border:1px solid #56deb56b;color:#81edc7;background:#40ce9510;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:700}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--stroke);background:#ffffff05;color:#aab2c9;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:700}.tab.active{background:#8b5cf626;color:#e2d9ff;border-color:#8b5cf655}.pet-icon{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#292644,#141927);display:grid;place-items:center;font-size:25px;border:1px solid #ffffff12}.rarity{font-size:9px;font-weight:900;letter-spacing:.9px;padding:5px 7px;border-radius:99px;border:1px solid currentColor}.rarity-common{color:#bbc4d7}.rarity-uncommon{color:#63e69d}.rarity-rare{color:#61c7ff}.rarity-epic{color:#c39bff}.rarity-legendary{color:#ffca72}.rarity-mythic{color:#ff78b9}.rarity-divine{color:#73ffff}.rarity-secret{color:#ff83ef}.egg-visual{height:86px;width:72px;margin:0 auto 10px;border-radius:50% 50% 45% 45%;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 30% 25%,#ffffff38,transparent 35%),linear-gradient(145deg,#6e58ce,#232748);box-shadow:0 0 24px #8570fa30;border:1px solid #c6b8ff55}.egg-card{text-align:center}.egg-card .item-desc{min-height:32px}.egg-cost{font-weight:800;color:var(--gold);font-size:12px}.hatch-actions{display:flex;gap:6px;justify-content:center;margin-top:11px}.hatch-btn{border:1px solid #8b79e788;background:#8b5cf61a;border-radius:9px;padding:8px 9px;font-size:10px;font-weight:800}.hatch-btn:hover{background:#8b5cf644}.notice{padding:12px 14px;border:1px solid #2e3852;background:#111827;border-radius:12px;color:#b8c2db;font-size:11px;line-height:1.6;margin:0 0 13px}.world-card{position:relative;overflow:hidden}.world-card:after{content:"";position:absolute;inset:auto -25px -50px auto;width:130px;height:130px;background:var(--world-glow,#8b5cf6);opacity:.11;filter:blur(35px);border-radius:50%;pointer-events:none}.world-icon{font-size:26px;margin:3px 0 8px}.world-card.locked{opacity:.72}.rebirth-panel{padding:26px;background:radial-gradient(ellipse at 80% 5%,#8b5cf62a,transparent 45%),linear-gradient(140deg,#19172b,#111522);border:1px solid #423668;border-radius:18px}.rebirth-count{font:700 48px 'Space Grotesk',sans-serif;background:linear-gradient(100deg,#ded0ff,#a78bfa,#62e8dd);color:transparent;background-clip:text}.rebirth-cta{margin-top:17px;padding:13px 20px;font-size:13px}.achieve-card.done{border-color:#57d9a855;background:#3cce9109}.achieve-reward{color:var(--gold);font-size:10px;font-weight:800}.code-row{display:flex;gap:8px}.code-row input{min-width:0;flex:1;background:#0c101a;border:1px solid var(--stroke);color:white;border-radius:10px;padding:11px 12px;text-transform:uppercase}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff0c}.setting-row:last-child{border:0}.toggle{width:43px;height:24px;padding:3px;border-radius:99px;background:#353b51;border:0;transition:.2s}.toggle:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;transition:.2s}.toggle.on{background:#22bfa0}.toggle.on:after{transform:translateX(19px)}.pet-grid,.world-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.toast-wrap{position:fixed;top:16px;right:18px;z-index:20;display:grid;gap:8px;pointer-events:none}.toast{padding:12px 16px;border:1px solid #596584;background:#171c2b;color:#fff;border-radius:12px;box-shadow:0 10px 30px #0008;font-size:12px;animation:fade .2s ease;max-width:340px}.toast.good{border-color:#4cd99d88}.toast.bad{border-color:#ff718588}.float-text{position:absolute;z-index:6;left:50%;top:36%;pointer-events:none;animation:floatUp .9s ease forwards;font-weight:900;font-size:18px;color:#a8ffff;text-shadow:0 2px 15px #45e8ff}.float-text.crit{color:#ffd26e;font-size:23px}@keyframes floatUp{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--drift)), -100px) scale(1.15)}}.particle{position:absolute;z-index:4;width:6px;height:6px;left:50%;top:47%;border-radius:50%;background:var(--particle,#90ffff);box-shadow:0 0 9px currentColor;pointer-events:none;animation:burst .65s ease-out forwards}@keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.1)}}.overlay{position:fixed;inset:0;background:#050710c7;backdrop-filter:blur(8px);z-index:30;display:none;place-items:center;padding:20px}.overlay.show{display:grid}.modal{width:min(440px,100%);background:linear-gradient(150deg,#1d1b32,#111522);border:1px solid #544881;border-radius:20px;padding:25px;text-align:center;box-shadow:0 20px 80px #0009;animation:pop .4s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}.modal-icon{font-size:55px;animation:spin 3s ease-in-out infinite alternate}@keyframes spin{to{transform:rotate(9deg) scale(1.06)}}.modal h2{font:700 24px 'Space Grotesk',sans-serif;margin:9px 0}.modal p{color:#b6bdd2;line-height:1.65;font-size:13px}.hatch-results{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}.result-pet{width:83px;padding:10px 5px;border:1px solid var(--stroke);border-radius:12px;background:#ffffff06}.result-pet span{display:block;font-size:30px;margin-bottom:7px}.result-pet small{display:block;font-size:8px;font-weight:900}.result-pet.legendary,.result-pet.mythic,.result-pet.divine,.result-pet.secret{box-shadow:0 0 22px #ffbd6330;border-color:#ffca7266}.close-modal{margin-top:7px}.empty{text-align:center;color:var(--muted);padding:30px;border:1px dashed var(--stroke);border-radius:13px}.footer-note{text-align:center;color:#636c84;font-size:10px;padding:15px 0 0}
+@media(max-width:900px){.app{padding:13px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:3px;padding:8px;scrollbar-width:thin}.nav-label,.side-note{display:none}.nav-btn{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 11px}.hero{grid-template-columns:1fr 240px;min-height:430px}.click-stage{height:300px}.crystal-button{width:175px;height:205px}.brand{min-width:fit-content}.resources{gap:5px}.resource{min-width:90px;padding:8px}.quick-grid{gap:9px}}
+.item-scene{position:relative;overflow:hidden;padding:20px;background:radial-gradient(ellipse at 15% 0%,#8b5cf62c,transparent 40%),radial-gradient(ellipse at 90% 100%,#22d3ee18,transparent 40%),linear-gradient(130deg,#17172a,#101522);margin-bottom:14px}.item-scene:after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-115px;border-radius:50%;background:#a78bfa20;filter:blur(42px);pointer-events:none}.item-scene-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.item-scene-head h3{margin:0;font:700 19px 'Space Grotesk',sans-serif}.item-scene-head p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.55}.artifact-shelf{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}.artifact-slot{min-height:112px;padding:13px 10px;border:1px solid #ffffff17;border-radius:14px;background:linear-gradient(145deg,#ffffff0a,#ffffff03);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}.artifact-slot.filled{border-color:#aa92ff66;background:linear-gradient(145deg,#8b5cf626,#22d3ee0a);box-shadow:inset 0 0 24px #8b5cf614,0 8px 25px #07091455}.artifact-slot button{border:0;background:transparent;width:100%;height:100%;color:inherit}.artifact-glyph{font-size:29px;filter:drop-shadow(0 0 12px #9f8cff88)}.artifact-name{font-size:10px;font-weight:800}.artifact-empty{font-size:11px;color:#7e87a1}.item-effects{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.item-effect-chip{border:1px solid #5ae0c344;border-radius:99px;padding:6px 9px;background:#36d4a20b;color:#84efd0;font-size:10px;font-weight:800}.item-inventory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.item-kind-badge{font-size:9px;letter-spacing:.8px;font-weight:900;color:#b7c1d9;text-transform:uppercase}.item-quantity{font:700 12px 'Space Grotesk',sans-serif;color:var(--gold)}.item-shop-balance{display:flex;gap:8px;flex-wrap:wrap}.item-filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0 10px}
+@media(max-width:640px){.app{padding:10px}.topbar{height:auto;min-height:58px;flex-wrap:wrap;margin-bottom:11px}.brand{flex:1}.brand h1{font-size:14px}.brand-mark{width:37px;height:37px}.resources{order:3;flex:0 0 100%;justify-content:stretch}.resource{flex:1;min-width:0;padding:7px 9px;gap:6px}.resource-icon{font-size:14px}.resource-label{font-size:9px}.resource-value{font-size:12px}.top-actions{margin-left:auto}.layout{gap:10px}.sidebar{margin:0 -1px}.nav-btn{font-size:11px;padding:9px}.hero{padding:16px;grid-template-columns:1fr;min-height:0}.hero-info{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.hero-info h3{grid-column:1/-1}.hero-title h2{font-size:19px}.click-stage{height:260px}.crystal-button{width:155px;height:180px}.hero-bottom{flex-wrap:wrap}.quick-grid{grid-template-columns:1fr;gap:8px}.quick-card{padding:12px}.page-heading h2{font-size:21px}.grid-cards{grid-template-columns:1fr}.pet-grid,.world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:13px}.item-card{padding:12px}.rebirth-count{font-size:38px}}
+@media(max-width:640px){.artifact-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.item-inventory-grid{grid-template-columns:1fr}.item-scene{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+body.reduced-motion *,body.reduced-motion *:before,body.reduced-motion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✧</div><div><h1>REBIRTH CLICKER</h1><small>CLICK · COLLECT · ASCEND</small></div></div>
+    <div class="resources">
+      <div class="resource"><span class="resource-icon">🪙</span><div><span class="resource-label">MOEDAS</span><span id="coins" class="resource-value">0</span></div></div>
+      <div class="resource"><span class="resource-icon">💎</span><div><span class="resource-label">GEMS</span><span id="gems" class="resource-value">0</span></div></div>
+      <div class="resource"><span class="resource-icon">♻️</span><div><span class="resource-label">REBIRTHS</span><span id="rebirths" class="resource-value">0</span></div></div>
+    </div>
+    <div class="top-actions"><button class="icon-btn" id="soundBtn" title="Ativar ou desativar som" aria-label="Som">🔊</button><button class="icon-btn" data-page="settings" title="Definições" aria-label="Definições">⚙️</button></div>
+  </header>
+  <div class="layout">
+    <nav class="sidebar" aria-label="Menu principal">
+      <div class="nav-label">JOGO</div>
+      <button class="nav-btn active" data-page="play"><span>◈</span>Jogabilidade</button>
+      <button class="nav-btn" data-page="shop"><span>⚡</span>Upgrades</button>
+      <button class="nav-btn" data-page="items"><span>🧰</span>Itens</button>
+      <button class="nav-btn" data-page="pets"><span>🐾</span>Os meus Pets</button>
+      <button class="nav-btn" data-page="eggs"><span>🥚</span>Ovos</button>
+      <button class="nav-btn" data-page="worlds"><span>🌌</span>Mundos</button>
+      <button class="nav-btn" data-page="rebirth"><span>♻️</span>Rebirth</button>
+      <div class="nav-label">PROGRESSO</div>
+      <button class="nav-btn" data-page="achievements"><span>🏆</span>Conquistas</button>
+      <button class="nav-btn" data-page="codes"><span>🎟️</span>Códigos</button>
+      <button class="nav-btn" data-page="settings"><span>⚙️</span>Definições</button>
+      <div class="side-note"><strong>✦ Progresso guardado</strong>Os teus dados ficam guardados neste dispositivo. Clica no cristal para começar!</div>
+    </nav>
+    <main class="main">
+      <section id="page-play" class="page active">
+        <div class="page-heading"><div><div class="eyebrow">A tua aventura começa aqui</div><h2>Faz o teu destino.</h2><p>Clica no cristal, recolhe moedas e descobre até onde consegues chegar.</p></div><span id="eventBadge" class="badge">✨ A aventura espera</span></div>
+        <div class="card hero" id="hero">
+          <div class="hero-left">
+            <div class="hero-title"><h2 id="currentWorldName">Starter World</h2><span id="worldMult" class="world-mult">×1.00</span></div>
+            <div class="click-stage" id="clickStage">
+              <button id="crystal" class="crystal-button" aria-label="Clicar no cristal para ganhar moedas" title="Clica para ganhar moedas">
+                <span class="crystal-glow"></span>
+                <svg class="crystal-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs><linearGradient id="cg" x1="30" y1="27" x2="165" y2="214" gradientUnits="userSpaceOnUse"><stop stop-color="#DDFEFF"/><stop offset=".24" stop-color="#90F8F5"/><stop offset=".58" stop-color="#9B8BFF"/><stop offset="1" stop-color="#5C48C8"/></linearGradient><linearGradient id="cf" x1="58" y1="63" x2="134" y2="172" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
+                  <path d="M99 10 151 45 181 105 145 185 99 225 48 183 18 105 48 46 99 10Z" fill="url(#cg)" fill-opacity=".92" stroke="#D8FFFF" stroke-width="2.5"/><path d="m99 10 5 100-56 73L18 105l30-59 51-36Z" fill="url(#cf)" fill-opacity=".53"/><path d="m99 10 56 35 26 60-77 5-5-100Z" fill="#E9FFFF" fill-opacity=".22"/><path d="m48 183 56-73 41 75-46 40-51-42Z" fill="#4536A5" fill-opacity=".38"/><path d="m99 10-1 99-50 74-30-78 30-59 51-36Z" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><path d="m99 109 56-64 26 60-77 4 41 76" stroke="#fff" stroke-opacity=".42" stroke-width="1.5"/><path d="m48 46 51 63 50-64M48 183l50-74 47 76" stroke="#fff" stroke-opacity=".32" stroke-width="1.5"/><path d="m71 55 18 20" stroke="#fff" stroke-linecap="round" stroke-opacity=".75" stroke-width="4"/><circle cx="158" cy="69" r="3" fill="#fff"/><circle cx="36" cy="137" r="2" fill="#fff"/>
+                </svg>
+              </button>
+            </div>
+            <div class="click-help">Toca para canalizar energia <kbd>ESPAÇO</kbd></div>
+          </div>
+          <aside class="hero-info">
+            <h3>✧ ESTATÍSTICAS DE PRODUÇÃO</h3>
+            <div class="stat-row"><span>Por clique</span><strong id="clickStat">+1</strong></div>
+            <div class="stat-row"><span>Por segundo</span><strong id="autoStat">+0/s</strong></div>
+            <div class="stat-row"><span>Multiplicador total</span><strong id="multStat">×1.00</strong></div>
+            <div class="stat-row"><span>Pets equipados</span><strong id="equippedStat">0 / 3</strong></div>
+            <div class="hero-bottom"><span class="world-inline">Próximo Rebirth</span><strong id="rebirthProgressLabel">0 / 5K</strong></div>
+            <div class="progress"><i id="rebirthProgress" style="width:0%"></i></div>
+          </aside>
+        </div>
+        <div class="quick-grid">
+          <div class="card quick-card"><span>⚡</span><strong>Mais poder, mais moedas</strong><p>Melhora os teus cliques e desbloqueia produção automática.</p><button class="soft-btn" data-page="shop">Explorar upgrades →</button></div>
+          <div class="card quick-card"><span>🐣</span><strong>Um companheiro à tua medida</strong><p>Abre ovos e equipa pets para multiplicar os teus ganhos.</p><button class="soft-btn" data-page="eggs">Descobrir ovos →</button></div>
+          <div class="card quick-card"><span>♻️</span><strong>Renascimentos sem limites</strong><p>Troca as tuas moedas por Gems e poder permanente.</p><button class="soft-btn" data-page="rebirth">Ver Rebirth →</button></div>
+        </div>
+      </section>
+      <section id="page-shop" class="page">
+        <div class="page-heading"><div><div class="eyebrow">Investe no teu potencial</div><h2>Loja de Upgrades</h2><p>Cada nível custa mais, mas os teus ganhos crescem ainda mais depressa.</p></div><span class="badge">7 melhorias</span></div><div id="shopCards" class="grid-cards"></div>
+      </section>
+      <section id="page-items" class="page">
+        <div class="page-heading"><div><div class="eyebrow">Coleciona · equipa · evolui</div><h2>Arsenal de Itens</h2><p>Artefactos permanentes, consumíveis e melhorias para moldares o teu estilo de jogo.</p></div><span id="itemCount" class="badge">0 itens</span></div>
+        <div class="item-scene card">
+          <div class="item-scene-head"><div><div class="eyebrow">A tua vitrine astral</div><h3>Relíquias equipadas</h3><p>Os bónus ativos acumulam-se com os teus Pets e Rebirths.</p></div><span id="itemSlotsCount" class="badge">0 / 2 espaços</span></div>
+          <div id="artifactShelf" class="artifact-shelf"></div>
+          <div id="itemEffects" class="item-effects"><span class="item-effect-chip">Sem bónus de artefactos ativos</span></div>
+        </div>
+        <div class="item-filter-row"><div><h3 class="section-title" style="margin:0">Mercado de Itens</h3><span class="tiny">Compra com moedas ou Gems. Artefactos são permanentes.</span></div><div class="item-shop-balance"><span class="badge">🪙 <span id="itemShopCoins">0</span></span><span class="badge">💎 <span id="itemShopGems">0</span></span></div></div>
+        <div id="itemFilters" class="tabs"><button class="tab active" data-item-filter="all">Todos</button><button class="tab" data-item-filter="artifact">Artefactos</button><button class="tab" data-item-filter="consumable">Consumíveis</button><button class="tab" data-item-filter="upgrade">Melhorias</button></div>
+        <div id="itemCatalog" class="grid-cards"></div>
+        <div class="card" style="margin-top:14px"><div class="item-top"><div><h3 class="section-title" style="margin:0">Mochila</h3><p class="tiny">Equipa artefactos ou usa os consumíveis que guardaste.</p></div><span id="itemInventoryCount" class="badge">Vazia</span></div><div id="itemInventory" class="item-inventory-grid" style="margin-top:13px"></div></div>
+      </section>
+      <section id="page-pets" class="page">
+        <div class="page-heading"><div><div class="eyebrow">Companheiros mágicos</div><h2>Os meus Pets</h2><p>Equipa os teus melhores companheiros para ganhar multiplicadores de moedas.</p></div><span id="petCount" class="badge">0 pets</span></div>
+        <div class="card" style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><strong>Equipados</strong><div id="equippedNames" class="tiny" style="margin-top:5px">Ainda não tens pets equipados.</div></div><span id="petSlots" class="badge">0 / 3</span></div></div>
+        <div class="tabs" id="petFilters"><button class="tab active" data-filter="all">Todos</button><button class="tab" data-filter="equipped">Equipados</button><button class="tab" data-filter="unequipped">Por equipar</button></div><div id="petCards" class="pet-grid"></div>
+      </section>
+      <section id="page-eggs" class="page">
+        <div class="page-heading"><div><div class="eyebrow">O que estará lá dentro?</div><h2>Ovos Mágicos</h2><p>Escolhe um mundo e tenta a sorte. Quantidades 1, 3 e 8 com desconto progressivo.</p></div><span id="autoHatchBadge" class="badge">Auto hatch bloqueado</span></div>
+        <div class="notice">🥚 Probabilidades base de raridade: Common 50% · Uncommon 25% · Rare 15% · Epic 7% · Legendary 2,5% · Mythic 0,5%. Pet Luck aumenta a sorte nas raridades superiores. Pets Secret: hipótese adicional de 1 em 100 000 por ovo, indicada claramente.</div>
+        <div id="eggWorldTabs" class="tabs"></div><div id="eggCards" class="grid-cards"></div>
+      </section>
+      <section id="page-worlds" class="page">
+        <div class="page-heading"><div><div class="eyebrow">Novos horizontes</div><h2>Escolhe o teu Mundo</h2><p>Cada mundo tem um cenário, ovos e pets próprios, além de ganhos aumentados.</p></div><span id="worldCount" class="badge">1 / 10 desbloqueados</span></div><div id="worldCards" class="world-grid"></div>
+      </section>
+      <section id="page-rebirth" class="page">
+        <div class="page-heading"><div><div class="eyebrow">Tudo recomeça, mas não és o mesmo</div><h2>Sistema Rebirth</h2><p>Renuncia às tuas moedas e upgrades para ascender com poder permanente.</p></div><span id="rebirthTier" class="badge">Estágio 0 · Iniciado</span></div>
+        <div class="rebirth-panel"><div class="eyebrow">A próxima ascensão</div><div class="rebirth-count" id="rebirthCountBig">0</div><p id="rebirthDescription" class="muted">Cada renascimento dá Gems, aumenta o multiplicador permanente e desbloqueia um novo título.</p><div class="grid-cards" style="margin-top:16px"><div class="item-card"><div class="tiny">CUSTO DO PRÓXIMO REBIRTH</div><div id="rebirthCostBig" style="font:700 22px 'Space Grotesk';margin-top:5px">5K moedas</div></div><div class="item-card"><div class="tiny">RECOMPENSA ETERNA</div><div id="rebirthRewardBig" style="font:700 22px 'Space Grotesk';color:var(--cyan);margin-top:5px">+5 💎 · ×1,5</div></div></div><button id="rebirthButton" class="primary-btn rebirth-cta">♻️ RENASCER</button><p class="tiny" style="margin-top:14px">Ao renascer perdes moedas e níveis de upgrades normais. Manténs Pets, Gems, mundos, conquistas, itens e artefactos.</p></div>
+        <div class="card" style="margin-top:13px"><h3 class="section-title">Estágios de Rebirth</h3><div id="rebirthTiers" class="tiny"></div></div>
+      </section>
+      <section id="page-achievements" class="page">
+        <div class="page-heading"><div><div class="eyebrow">Cada marco merece ser celebrado</div><h2>Conquistas</h2><p>Completa objetivos para ganhar moedas, Gems e recompensas especiais.</p></div><span id="achieveCount" class="badge">0 / 0</span></div><div id="achievementCards" class="grid-cards"></div>
+        <div class="card" style="margin-top:13px"><h3 class="section-title">🎁 Recompensa de login</h3><div id="loginReward" class="tiny"></div><button id="loginClaim" class="primary-btn" style="margin-top:10px">Recolher recompensa de hoje</button><p class="tiny">Recompensa local diária — sem conta ou servidor.</p></div>
+        <div class="card" style="margin-top:13px"><h3 class="section-title">Missão diária</h3><div id="dailyQuest"></div><button id="dailyClaim" class="primary-btn" style="margin-top:10px">Recolher recompensa da missão</button></div>
+      </section>
+      <section id="page-codes" class="page">
+        <div class="page-heading"><div><div class="eyebrow">Presentes especiais</div><h2>Códigos</h2><p>Insere um código promocional. Cada código pode ser usado uma única vez.</p></div><span class="badge">Recompensas grátis</span></div>
+        <div class="card"><h3 class="section-title">🎟️ Resgatar um código</h3><p class="tiny">Insere um código promocional para descobrir a tua recompensa.</p><div class="code-row"><input id="codeInput" maxlength="24" placeholder="O TEU CÓDIGO" aria-label="Código promocional"><button id="redeemCode" class="primary-btn">Resgatar</button></div><p id="codeFeedback" class="tiny"></p></div><div class="card" style="margin-top:13px"><h3 class="section-title">Códigos resgatados</h3><div id="usedCodes" class="tiny">Ainda não resgataste códigos.</div></div>
+      </section>
+      <section id="page-settings" class="page">
+        <div class="page-heading"><div><div class="eyebrow">A tua experiência</div><h2>Definições</h2><p>Personaliza o jogo e gere os dados guardados neste dispositivo.</p></div><span class="badge">Perfil local</span></div>
+        <div class="card"><h3 class="section-title">Preferências</h3>
+          <div class="setting-row"><div><strong>Efeitos sonoros</strong><div class="tiny">Sons curtos nos cliques e nos ovos.</div></div><button id="soundToggle" class="toggle" role="switch" aria-label="Sons"></button></div>
+          <div class="setting-row"><div><strong>Movimento reduzido</strong><div class="tiny">Menos partículas e animações.</div></div><button id="motionToggle" class="toggle" role="switch" aria-label="Movimento reduzido"></button></div>
+          <div class="setting-row"><div><strong>Guardar agora</strong><div class="tiny" id="saveTime">Guardado automaticamente a cada 10 segundos.</div></div><button id="saveNow" class="soft-btn">Guardar</button></div>
+          <div class="setting-row"><div><strong>Exportar progresso</strong><div class="tiny">Descarrega uma cópia de segurança dos teus dados.</div></div><button id="exportSave" class="soft-btn">Exportar</button></div>
+          <div class="setting-row"><div><strong>Importar progresso</strong><div class="tiny">Restaura uma cópia JSON deste jogo.</div></div><button id="importSaveBtn" class="soft-btn">Importar</button><input id="importSave" type="file" accept=".json,application/json" hidden></div>
+          <div class="setting-row"><div><strong>Apagar progresso</strong><div class="tiny">Reinicia o jogo e remove o perfil guardado localmente.</div></div><button id="resetSave" class="danger-btn">Reiniciar</button></div>
+        </div>
+        <div class="card" style="margin-top:13px"><h3 class="section-title">Estatísticas da aventura</h3><div id="allStats"></div></div>
+        <div class="notice" style="margin-top:13px">Este é um jogo individual, sem contas, servidor, ranking global ou trocas entre jogadores. O progresso fica no armazenamento local deste navegador; exporta uma cópia se quiseres transferi-lo para outro dispositivo.</div>
+      </section>
+    </main>
+  </div>
+  <div class="footer-note">REBIRTH CLICKER · Uma aventura guardada neste dispositivo</div>
+</div>
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+<div id="modalOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modalContent" class="modal"></div></div>
+<script>
+(() => {
+  "use strict";
+  const SAVE_KEY = "rebirth-clicker-save-v1";
+  const rarityOrder = ["Common","Uncommon","Rare","Epic","Legendary","Mythic","Divine","Secret"];
+  const rarityClass = r => "rarity-" + r.toLowerCase();
+  const worlds = [
+    {name:"Starter World",icon:"🌱",mult:1,unlock:0,egg:"Starter Egg",cost:100,eggIcon:"🥚",a:"#152039",b:"#182846"},
+    {name:"Forest World",icon:"🌲",mult:1.35,unlock:1200,egg:"Forest Egg",cost:900,eggIcon:"🌿",a:"#10251f",b:"#143b34"},
+    {name:"Desert World",icon:"🏜️",mult:1.8,unlock:9000,egg:"Desert Egg",cost:6500,eggIcon:"🏺",a:"#332419",b:"#51391f"},
+    {name:"Ice World",icon:"❄️",mult:2.5,unlock:65000,egg:"Frost Egg",cost:42000,eggIcon:"🧊",a:"#122b3b",b:"#17475a"},
+    {name:"Lava World",icon:"🌋",mult:3.6,unlock:500000,egg:"Magma Egg",cost:340000,eggIcon:"🔥",a:"#351a20",b:"#572325"},
+    {name:"Space World",icon:"🚀",mult:5.2,unlock:4000000,egg:"Cosmic Egg",cost:2800000,eggIcon:"🪐",a:"#211538",b:"#302050"},
+    {name:"Galaxy World",icon:"🌌",mult:7.8,unlock:32000000,egg:"Nebula Egg",cost:22000000,eggIcon:"🌌",a:"#21133b",b:"#43205c"},
+    {name:"Heaven World",icon:"☁️",mult:12,unlock:260000000,egg:"Celestial Egg",cost:180000000,eggIcon:"🌤️",a:"#273348",b:"#51527a"},
+    {name:"Void World",icon:"🌀",mult:19,unlock:2100000000,egg:"Void Egg",cost:1450000000,eggIcon:"🌀",a:"#181528",b:"#301d3c"},
+    {name:"Infinity World",icon:"♾️",mult:32,unlock:17500000000,egg:"Infinity Egg",cost:12000000000,eggIcon:"♾️",a:"#19263a",b:"#27475a"}
+  ];
+  const petPool = [
+    [["Sprout Bunny","🐰","Common",1.08],["Moss Pup","🐶","Common",1.12],["Fern Fox","🦊","Uncommon",1.25],["Woodland Owl","🦉","Rare",1.55],["Elder Stag","🦌","Epic",2.05],["Grove Guardian","🦚","Legendary",3.1],["Ancient Treant","🌳","Mythic",5.5],["Verdant Deity","🧚","Divine",9.5],["???","👁️","Secret",30]],
+    [["Leaf Kit","🐱","Common",1.15],["Acorn Hamster","🐹","Common",1.2],["Mushroom Toad","🐸","Uncommon",1.35],["Vine Chameleon","🦎","Rare",1.7],["Forest Spirit","🧝","Epic",2.3],["Crown Lynx","🐆","Legendary",3.5],["Wildheart Dragon","🐉","Mythic",6],["Emerald Phoenix","🦅","Divine",11],["???","🪄","Secret",35]],
+    [["Dune Mouse","🐭","Common",1.24],["Cactus Cat","🐈","Common",1.3],["Sun Scorpion","🦂","Uncommon",1.5],["Mirage Snake","🐍","Rare",1.95],["Sphinx Cub","🐯","Epic",2.7],["Golden Scarab","🪲","Legendary",4.1],["Dune Dragon","🐲","Mythic",7.5],["Solar Djinn","🧞","Divine",14],["???","🌞","Secret",42]],
+    [["Snow Puff","🐑","Common",1.35],["Ice Penguin","🐧","Common",1.42],["Crystal Seal","🦭","Uncommon",1.7],["Frost Wolf","🐺","Rare",2.25],["Glacier Bear","🐻‍❄️","Epic",3.15],["Aurora Fox","🦊","Legendary",5],["Frost Wyrm","🐉","Mythic",9],["Polar Star","🌟","Divine",17],["???","💠","Secret",50]],
+    [["Ember Imp","👹","Common",1.5],["Coal Cub","🐻","Common",1.6],["Lava Lizard","🦎","Uncommon",1.9],["Cinder Wolf","🐺","Rare",2.6],["Flame Hound","🐕","Epic",3.7],["Inferno Drake","🐲","Legendary",6],["Magma Titan","🔥","Mythic",11],["Phoenix Prime","🦅","Divine",21],["???","💥","Secret",65]],
+    [["Astro Pup","🐕‍🦺","Common",1.7],["Moon Moth","🦋","Common",1.8],["Orbit Bot","🤖","Uncommon",2.2],["Comet Cat","🐈","Rare",3],["Star Voyager","👨‍🚀","Epic",4.4],["Lunar Dragon","🐉","Legendary",7.2],["Quasar Beast","🦁","Mythic",14],["Supernova Spirit","✨","Divine",27],["???","🛸","Secret",80]],
+    [["Cosmic Calf","🐮","Common",1.95],["Nebula Bunny","🐇","Common",2.1],["Galaxy Jelly","🪼","Uncommon",2.6],["Pulsar Fox","🦊","Rare",3.6],["Stardust Raven","🐦‍⬛","Epic",5.2],["Galactic Lion","🦁","Legendary",8.8],["Celestial Hydra","🐉","Mythic",17],["Quasar Phoenix","🔥","Divine",34],["???","🌌","Secret",100]],
+    [["Cloud Lamb","🐑","Common",2.2],["Halo Dove","🕊️","Common",2.4],["Angel Kitten","😇","Uncommon",3],["Seraph Owl","🦉","Rare",4.2],["Cherub Bear","🐻","Epic",6.2],["Heavenly Stag","🦌","Legendary",10.5],["Archangel","👼","Mythic",21],["Divine Creator","💫","Divine",43],["???","🪽","Secret",130]],
+    [["Shadow Wisp","👻","Common",2.5],["Void Bat","🦇","Common",2.8],["Rift Imp","👾","Uncommon",3.5],["Abyss Hound","🐕","Rare",5],["Nightmare Fox","🦊","Epic",7.6],["Dark Matter","🌑","Legendary",13],["Eternal Horror","👹","Mythic",27],["Void Sovereign","🕳️","Divine",56],["???","🖤","Secret",170]],
+    [["Infinity Sprite","🧚","Common",2.9],["Loop Bunny","🐇","Common",3.2],["Paradox Pup","🐕","Uncommon",4],["Time Keeper","⏳","Rare",5.8],["Eternity Owl","🦉","Epic",9],["Infinite Dragon","🐉","Legendary",16],["Omniverse","🌐","Mythic",35],["Infinity Crown","♾️","Divine",75],["???","🔮","Secret",250]]
+  ];
+  const rarityChances=[["Common",.5],["Uncommon",.25],["Rare",.15],["Epic",.07],["Legendary",.025],["Mythic",.005]];
+  const upgrades=[
+    {id:"click",name:"Click Power",icon:"👆",desc:"Aumenta as moedas que ganhas por clique.",base:25,growth:1.62,effect:l=>`+${fmt(l+1)} moedas base por clique`},
+    {id:"auto",name:"Auto Click",icon:"🤖",desc:"O teu cristal gera moedas automaticamente.",base:80,growth:1.75,effect:l=>`+${fmt((l+1)*2)} moedas base por segundo`},
+    {id:"coin",name:"Coin Multiplier",icon:"✨",desc:"Multiplica todos os ganhos de moedas.",base:180,growth:2.05,effect:l=>`×${(1+(l+1)*.12).toFixed(2)} bónus acumulado`},
+    {id:"luck",name:"Pet Luck",icon:"🍀",desc:"Melhora as hipóteses das raridades altas.",base:250,growth:2.1,effect:l=>`+${(l+1)*8}% de sorte`},
+    {id:"speed",name:"Hatch Speed",icon:"🥚",desc:"Reduz o intervalo do Auto Hatch. Desbloqueia no nível 3.",base:300,growth:2.05,effect:l=>`Auto Hatch: ${Math.max(3,10-(l+1)*1.5).toFixed(1)}s · ${l+1>=3?"desbloqueado":"desbloqueia no nível 3"}`},
+    {id:"equip",name:"Extra Pet Equip",icon:"🐾",desc:"Aumenta permanentemente o número de pets equipados.",base:750,growth:3.2,effect:()=>`+1 espaço equipado`},
+    {id:"crit",name:"Critical Click",icon:"💥",desc:"Uma hipótese de clique crítico com ganhos extra.",base:500,growth:2.15,effect:l=>`${Math.min(50,(l+1)*5)}% hipótese · ×3 crítico`}
+  ];
+  const itemCatalog=[
+    {id:"coin-charm",kind:"artifact",category:"artifact",name:"Amuleto Lunar",icon:"🌙",rarity:"Rare",currency:"coins",cost:2500,desc:"Uma relíquia tranquila que reforça todos os ganhos.",effectLabel:"+15% moedas",effects:{coins:.15}},
+    {id:"click-prism",kind:"artifact",category:"artifact",name:"Prisma de Foco",icon:"🔷",rarity:"Epic",currency:"coins",cost:7500,desc:"Concentra a energia do cristal em cada toque.",effectLabel:"+35% por clique",effects:{click:.35}},
+    {id:"auto-core",kind:"artifact",category:"artifact",name:"Núcleo Automático",icon:"⚙️",rarity:"Epic",currency:"coins",cost:18000,desc:"Potencializa os ganhos da produção automática.",effectLabel:"+30% Auto Click",effects:{auto:.3}},
+    {id:"lucky-orb",kind:"artifact",category:"artifact",name:"Orbe da Fortuna",icon:"🟢",rarity:"Legendary",currency:"gems",cost:20,desc:"Aumenta as hipóteses de encontrar raridades elevadas.",effectLabel:"+30% Pet Luck",effects:{luck:.3}},
+    {id:"timeglass",kind:"artifact",category:"artifact",name:"Ampulheta Astral",icon:"⌛",rarity:"Legendary",currency:"gems",cost:35,desc:"Acelera o Auto Hatch quando está ativo.",effectLabel:"Auto Hatch 20% mais rápido",effects:{hatchSpeed:.2}},
+    {id:"coin-potion",kind:"consumable",category:"consumable",name:"Poção de Riqueza",icon:"🧪",rarity:"Rare",currency:"coins",cost:3000,desc:"Duplica os ganhos de moedas durante 2 minutos.",effectLabel:"×2 moedas · 2 minutos"},
+    {id:"luck-potion",kind:"consumable",category:"consumable",name:"Elixir da Sorte",icon:"🍀",rarity:"Epic",currency:"coins",cost:4500,desc:"Melhora temporariamente as hipóteses nos ovos durante 3 minutos.",effectLabel:"+80% Pet Luck · 3 minutos"},
+    {id:"hatch-ticket",kind:"consumable",category:"consumable",name:"Bilhete de Ovo",icon:"🎟️",rarity:"Uncommon",currency:"coins",cost:1800,desc:"Abre gratuitamente um ovo do mundo atual.",effectLabel:"1 ovo grátis"},
+    {id:"slot-expansion",kind:"upgrade",category:"upgrade",name:"Espaço de Relíquia",icon:"🔓",rarity:"Legendary",currency:"gems",cost:40,maxOwned:2,desc:"Desbloqueia um espaço adicional para equipar artefactos.",effectLabel:"+1 espaço de relíquia"}
+  ];
+  const achievements=[
+    {id:"first-click",name:"First Click",desc:"Clica no cristal pela primeira vez.",reward:{coins:100},test:s=>s.totalClicks>=1},
+    {id:"coins-1k",name:"1,000 Coins",desc:"Ganha 1.000 moedas no total.",reward:{gems:3},test:s=>s.lifetimeCoins>=1000},
+    {id:"first-rebirth",name:"First Rebirth",desc:"Faz o teu primeiro Rebirth.",reward:{gems:5},test:s=>s.rebirths>=1},
+    {id:"first-legendary",name:"First Legendary Pet",desc:"Descobre um pet Legendary ou melhor.",reward:{gems:10},test:s=>s.bestRarity>=4},
+    {id:"eggs-100",name:"100 Eggs Opened",desc:"Abre 100 ovos.",reward:{gems:15},test:s=>s.eggsOpened>=100},
+    {id:"rebirth-10",name:"10 Rebirths",desc:"Ascende 10 vezes.",reward:{gems:50},test:s=>s.rebirths>=10},
+    {id:"all-worlds",name:"Unlock All Worlds",desc:"Desbloqueia os 10 mundos.",reward:{gems:30},test:s=>s.worldsUnlocked.length>=10},
+    {id:"click-1000",name:"Click Master",desc:"Clica no cristal 1.000 vezes.",reward:{coins:25000},test:s=>s.totalClicks>=1000},
+    {id:"pet-collector",name:"Pet Collector",desc:"Coleciona 10 pets.",reward:{gems:8},test:s=>s.pets.length>=10},
+    {id:"mythic",name:"Beyond Rare",desc:"Descobre um pet Mythic ou superior.",reward:{gems:20},test:s=>s.bestRarity>=5}
+  ];
+  const emptyState=()=>({coins:0,gems:0,rebirths:0,upgrades:{},items:{},equippedItems:[],pets:[],equipped:[],worldsUnlocked:[0],world:0,totalClicks:0,lifetimeCoins:0,eggsOpened:0,bestRarity:0,achievements:[],usedCodes:[],lastSaved:Date.now(),lastLogin:"",loginStreak:0,quest:{date:"",type:"clicks",target:25,progress:0,claimed:false},boostUntil:0,boostMult:1,luckBoostUntil:0,luckBoost:0,sound:false,reducedMotion:false});
+  const dateKey=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+  const yesterdayKey=()=>{const date=new Date();date.setDate(date.getDate()-1);return dateKey(date)};
+  let state=emptyState();
+  const itemDefinition=id=>itemCatalog.find(item=>item.id===id);
+  const itemSlotLimit=()=>2+(state.items["slot-expansion"]||0);
+  const equippedItemEffect=effect=>state.equippedItems.reduce((sum,id)=>sum+((itemDefinition(id).effects||{})[effect]||0),0);
+  function loadState(){
+    try{
+      const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;
+      const x=JSON.parse(raw);if(!x||typeof x!=="object")throw new Error("Formato de gravação inválido.");
+      const d=emptyState();state={...d,...x,upgrades:{...d.upgrades,...(x.upgrades||{})},items:{...d.items,...(x.items&&typeof x.items==="object"&&!Array.isArray(x.items)?x.items:{})}};
+      state.coins=Math.max(0,Number(state.coins)||0);state.gems=Math.max(0,Number(state.gems)||0);state.rebirths=Math.max(0,Number(state.rebirths)||0);
+      state.boostUntil=Math.max(0,Number(state.boostUntil)||0);state.boostMult=Math.max(1,Number(state.boostMult)||1);state.luckBoostUntil=Math.max(0,Number(state.luckBoostUntil)||0);state.luckBoost=Math.max(0,Number(state.luckBoost)||0);
+      Object.keys(state.items).forEach(id=>{const item=itemDefinition(id),count=state.items[id];if(!item||!Number.isSafeInteger(count)||count<=0)delete state.items[id];else if(item.kind==="artifact")state.items[id]=1;else if(item.maxOwned)state.items[id]=Math.min(item.maxOwned,count)});
+      state.equippedItems=Array.isArray(state.equippedItems)?[...new Set(state.equippedItems)].filter(id=>itemDefinition(id)?.kind==="artifact"&&(state.items[id]||0)>0).slice(0,itemSlotLimit()):[];
+      state.worldsUnlocked=Array.isArray(state.worldsUnlocked)?state.worldsUnlocked.filter(i=>Number.isInteger(i)&&i>=0&&i<worlds.length):[0];
+      if(!state.worldsUnlocked.includes(0))state.worldsUnlocked.unshift(0);
+      state.world=state.worldsUnlocked.includes(Number(state.world))?Number(state.world):0;
+      state.pets=Array.isArray(state.pets)?state.pets.filter(p=>p&&typeof p.id==="string"&&Number.isInteger(p.pool)&&p.pool>=0&&p.pool<petPool.length&&Number.isInteger(p.pet)&&p.pet>=0&&p.pet<petPool[p.pool].length):[];
+      state.equipped=Array.isArray(state.equipped)?state.equipped.filter(id=>state.pets.some(p=>p.id===id)).slice(0,petLimit()):[];
+      ["achievements","usedCodes"].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});
+      if(!state.quest||typeof state.quest!=="object")state.quest=d.quest;
+    }catch(error){console.error("Não foi possível carregar o progresso:",error);notify("Não foi possível ler o progresso guardado. O jogo iniciou uma sessão nova.",true)}
+  }
+  const fmt=n=>{if(!Number.isFinite(n))return"0";if(Math.abs(n)<1000)return Number(n.toFixed(2)).toLocaleString("pt-PT",{maximumFractionDigits:2});const units=["K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc"];let i=-1;while(Math.abs(n)>=1000&&i<units.length-1){n/=1000;i++}return n.toFixed(n>=100?0:n>=10?1:2)+units[i]};
+  const pct=n=>Math.max(0,Math.min(100,n));
+  const petLimit=()=>3+(state.upgrades.equip||0);
+  const upgradeCost=u=>Math.floor(u.base*Math.pow(u.growth,state.upgrades[u.id]||0));
+  const petMultiplier=()=>state.pets.filter(p=>state.equipped.includes(p.id)).reduce((m,p)=>m*p.mult,1);
+  const totalMultiplier=()=>petMultiplier()*(1+(state.upgrades.coin||0)*.12)*(1+equippedItemEffect("coins"))*(1+state.rebirths*.5)*worlds[state.world].mult*(Date.now()<state.boostUntil?state.boostMult:1)*(isWeekend()?2:1);
+  const clickBase=()=>1+(state.upgrades.click||0);
+  const autoBase=()=>2*(state.upgrades.auto||0);
+  const clickGain=()=>clickBase()*totalMultiplier()*(1+equippedItemEffect("click"));
+  const autoGain=()=>autoBase()*totalMultiplier()*(1+equippedItemEffect("auto"));
+  const autoHatchInterval=()=>Math.max(2000,(10000-(state.upgrades.speed||0)*1500)*(1-equippedItemEffect("hatchSpeed")));
+  const rebirthCost=()=>Math.floor(5000*Math.pow(2.15,state.rebirths));
+  const rebirthGems=()=>5+state.rebirths*2;
+  const rebirthTitle=()=>state.rebirths>=100?"Infinity Walker":state.rebirths>=50?"Eternity Keeper":state.rebirths>=25?"Void Ascendant":state.rebirths>=10?"Cosmic Reborn":state.rebirths>=5?"Veteran":state.rebirths>=1?"Awakened":"Iniciado";
+  const isWeekend=()=>[0,6].includes(new Date().getDay());
+  function notify(message,bad=false){const el=document.createElement("div");el.className="toast"+(bad?" bad":" good");el.textContent=message;document.getElementById("toastWrap").appendChild(el);setTimeout(()=>el.remove(),3400)}
+  function saveState(){state.lastSaved=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));const t=document.getElementById("saveTime");if(t)t.textContent="Guardado · "+new Date(state.lastSaved).toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})}catch(error){console.error("Falha ao guardar progresso:",error);notify("Não foi possível guardar o progresso. Exporta uma cópia de segurança.",true)}}
+  function awardCoins(amount){if(!Number.isFinite(amount)||amount<=0)return;state.coins+=amount;state.lifetimeCoins+=amount;updateQuest("coins",amount)}
+  function checkWorldUnlocks(){worlds.forEach((w,i)=>{if(!state.worldsUnlocked.includes(i)&&state.lifetimeCoins>=w.unlock){state.worldsUnlocked.push(i);notify(`🌍 Mundo desbloqueado: ${w.name}!`)}})}
+  function checkAchievements(){let changed=false;for(const a of achievements){if(!state.achievements.includes(a.id)&&a.test(state)){state.achievements.push(a.id);state.gems+=a.reward.gems||0;awardCoins(a.reward.coins||0);notify(`🏆 ${a.name} · recompensa recebida!`);changed=true}}if(changed)saveState()}
+  function ensureQuest(){
+    const today=dateKey(new Date());
+    if(state.quest.date!==today){
+      const options=[["clicks",25+state.rebirths*5,"Clica no cristal"],["eggs",5,"Abre ovos"],["coins",1000*Math.pow(2,state.rebirths),"Ganha moedas"]];
+      const q=options[Math.floor(Math.random()*options.length)];
+      state.quest={date:today,type:q[0],target:q[1],progress:0,claimed:false};
+    }
+  }
+  function updateQuest(type,amount=1){if(state.quest.type===type&&!state.quest.claimed)state.quest.progress+=amount}
+  function setPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));if(name==="shop")renderShop();if(name==="items")renderItems();if(name==="pets")renderPets();if(name==="eggs")renderEggs();if(name==="worlds")renderWorlds();if(name==="rebirth")renderRebirth();if(name==="achievements")renderAchievements();if(name==="codes")renderCodes();if(name==="settings")renderSettings();window.scrollTo({top:0,behavior:state.reducedMotion?"auto":"smooth"})}
+  function updateHud(){
+    document.getElementById("coins").textContent=fmt(state.coins);document.getElementById("gems").textContent=fmt(state.gems);document.getElementById("rebirths").textContent=fmt(state.rebirths);
+    const w=worlds[state.world];document.getElementById("currentWorldName").textContent=w.name;document.getElementById("worldMult").textContent="×"+w.mult.toFixed(2);
+    document.getElementById("hero").style.setProperty("--world-a",w.a);document.getElementById("hero").style.setProperty("--world-b",w.b);
+    document.getElementById("clickStat").textContent="+"+fmt(clickGain());document.getElementById("autoStat").textContent="+"+fmt(autoGain())+"/s";document.getElementById("multStat").textContent="×"+totalMultiplier().toFixed(2);
+    document.getElementById("equippedStat").textContent=state.equipped.length+" / "+petLimit();document.getElementById("petSlots").textContent=state.equipped.length+" / "+petLimit();
+    const cost=rebirthCost();document.getElementById("rebirthProgressLabel").textContent=fmt(state.coins)+" / "+fmt(cost);document.getElementById("rebirthProgress").style.width=pct(state.coins/cost*100)+"%";
+    const activeBuffs=[];if(Date.now()<state.boostUntil)activeBuffs.push("🚀 Moedas ×"+state.boostMult.toFixed(1));if(Date.now()<state.luckBoostUntil)activeBuffs.push("🍀 Pet Luck +80%");document.getElementById("eventBadge").textContent=activeBuffs.join(" · ")||(isWeekend()?"🎉 Evento: moedas ×2":"✨ A aventura espera");
+    const names=state.pets.filter(p=>state.equipped.includes(p.id)).map(p=>p.name);document.getElementById("equippedNames").textContent=names.length?names.join(" · "):"Ainda não tens pets equipados.";
+    document.getElementById("autoHatchBadge").textContent=(state.upgrades.speed||0)>=3?"Auto hatch desbloqueado":"Auto hatch bloqueado · Upgrade nível 3";
+    document.getElementById("itemShopCoins").textContent=fmt(state.coins);document.getElementById("itemShopGems").textContent=fmt(state.gems);
+    const inventoryTotal=itemCatalog.filter(item=>item.kind!=="upgrade").reduce((sum,item)=>sum+(state.items[item.id]||0),0);document.getElementById("itemCount").textContent=inventoryTotal+" item"+(inventoryTotal===1?"":"s");
+    const itemSlots=document.getElementById("itemSlotsCount");itemSlots.textContent=state.equippedItems.length+" / "+itemSlotLimit()+" espaços";
+    updateQuestUI();updateItemEffects();updateItemAvailability();
+  }
+  function clickCrystal(){
+    const critChance=Math.min(50,(state.upgrades.crit||0)*5);const critical=Math.random()*100<critChance;
+    const gain=clickGain()*(critical?3:1);awardCoins(gain);state.totalClicks++;updateQuest("clicks");
+    const stage=document.getElementById("clickStage");if(!state.reducedMotion){
+      const f=document.createElement("div");f.className="float-text"+(critical?" crit":"");f.textContent=(critical?"CRÍTICO! ":"+")+fmt(gain);f.style.setProperty("--drift",((Math.random()-.5)*95)+"px");stage.appendChild(f);setTimeout(()=>f.remove(),950);
+      for(let i=0;i<7;i++){const p=document.createElement("i");p.className="particle";p.style.setProperty("--x",((Math.random()-.5)*170)+"px");p.style.setProperty("--y",((Math.random()-.5)*160-35)+"px");p.style.setProperty("--particle",["#9ffcff","#c3a9ff","#ffdb83"][i%3]);stage.appendChild(p);setTimeout(()=>p.remove(),700)}
+    }
+    const btn=document.getElementById("crystal");btn.classList.add("pulse");setTimeout(()=>btn.classList.remove("pulse"),120);
+    if(state.sound)playTone(critical?760:480,.045);checkWorldUnlocks();checkAchievements();updateHud();
+  }
+  function playTone(freq,duration){try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.035,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.start();o.stop(c.currentTime+duration);o.onended=()=>c.close()}catch(error){console.warn("Áudio indisponível neste navegador.",error)}}
+  function renderShop(){
+    const host=document.getElementById("shopCards");host.innerHTML="";
+    upgrades.forEach(u=>{const level=state.upgrades[u.id]||0,cost=upgradeCost(u);const card=document.createElement("article");card.className="item-card";card.innerHTML=`<div class="item-top"><div><div class="item-title">${u.icon} ${u.name}</div><div class="item-desc">${u.desc}</div></div><span class="badge">Nível ${level}</span></div><div class="item-actions"><span class="tiny">${u.effect(level)}</span><button class="buy-btn ${state.coins>=cost?"affordable":""}" data-upgrade="${u.id}">${fmt(cost)} 🪙</button></div>`;host.appendChild(card)});
+    host.querySelectorAll("[data-upgrade]").forEach(b=>b.addEventListener("click",()=>buyUpgrade(b.dataset.upgrade)));
+  }
+  function renderItems(){
+    const shelf=document.getElementById("artifactShelf"),equipped=state.equippedItems.map(itemDefinition);
+    shelf.innerHTML=Array.from({length:itemSlotLimit()},(_,slot)=>{
+      const item=equipped[slot];
+      return item?`<div class="artifact-slot filled"><button data-unequip="${item.id}" title="Desequipar ${item.name}"><span class="artifact-glyph">${item.icon}</span><span class="artifact-name">${item.name}</span><span class="item-effect-chip">${item.effectLabel}</span></button></div>`:'<div class="artifact-slot"><span class="artifact-glyph" style="opacity:.35">◇</span><span class="artifact-empty">Espaço vazio</span></div>'
+    }).join("");
+    shelf.querySelectorAll("[data-unequip]").forEach(button=>button.addEventListener("click",()=>toggleItem(button.dataset.unequip)));
+    const filters=document.querySelector("#itemFilters .tab.active"),filter=filters?filters.dataset.itemFilter:"all";
+    const catalog=document.getElementById("itemCatalog");
+    const shown=itemCatalog.filter(item=>filter==="all"||item.category===filter);
+    catalog.innerHTML=shown.map(item=>{
+      const owned=state.items[item.id]||0,limit=item.kind==="artifact"?1:item.maxOwned||Infinity,full=owned>=limit;
+      const wallet=item.currency==="gems"?state.gems:state.coins,price=fmt(item.cost)+(item.currency==="gems"?" 💎":" 🪙");
+      const status=item.kind==="artifact"&&owned?"Possuído":item.kind==="upgrade"&&full?"Máximo":price;
+      return`<article class="item-card"><div class="item-top"><div style="display:flex;gap:10px;align-items:center"><div class="pet-icon">${item.icon}</div><div><div class="item-title">${item.name}</div><span class="item-kind-badge">${item.kind==="artifact"?"Artefacto":item.kind==="consumable"?"Consumível":"Melhoria"}</span></div></div><span class="rarity ${rarityClass(item.rarity)}">${item.rarity.toUpperCase()}</span></div><div class="item-desc">${item.desc}</div><div class="item-actions"><span class="tiny" style="color:var(--cyan)">${item.effectLabel}</span><button class="buy-btn ${wallet>=item.cost&&!full?"affordable":""}" data-item-buy="${item.id}" ${wallet<item.cost||full?"disabled":""}>${status}</button></div></article>`
+    }).join("")||'<div class="empty" style="grid-column:1/-1">Não há itens nesta categoria.</div>';
+    catalog.querySelectorAll("[data-item-buy]").forEach(button=>button.addEventListener("click",()=>buyItem(button.dataset.itemBuy)));
+    const inventory=document.getElementById("itemInventory"),ownedItems=itemCatalog.filter(item=>item.kind!=="upgrade"&&(state.items[item.id]||0)>0);
+    document.getElementById("itemInventoryCount").textContent=ownedItems.length+" tipo"+(ownedItems.length===1?"":"s");
+    inventory.innerHTML=ownedItems.length?ownedItems.map(item=>{
+      const quantity=state.items[item.id],isEquipped=state.equippedItems.includes(item.id);
+      const action=item.kind==="artifact"?`<button class="${isEquipped?"danger-btn":"equip-btn"}" data-item-equip="${item.id}" ${!isEquipped&&state.equippedItems.length>=itemSlotLimit()?"disabled":""}>${isEquipped?"Desequipar":"Equipar"}</button>`:`<button class="equip-btn" data-item-use="${item.id}">Usar</button>`;
+      return`<article class="item-card"><div class="item-top"><div style="display:flex;gap:9px;align-items:center"><div class="pet-icon">${item.icon}</div><div><div class="item-title">${item.name}</div><span class="item-kind-badge">${item.kind==="artifact"?(isEquipped?"Equipado":"Artefacto"):item.kind==="consumable"?"Consumível":"Melhoria"}</span></div></div><span class="item-quantity">×${quantity}</span></div><div class="item-desc">${item.effectLabel}</div><div class="item-actions">${action}</div></article>`
+    }).join(""):'<div class="empty" style="grid-column:1/-1">A mochila está vazia. Compra um item no mercado para começares a tua coleção.</div>';
+    inventory.querySelectorAll("[data-item-equip]").forEach(button=>button.addEventListener("click",()=>toggleItem(button.dataset.itemEquip)));
+    inventory.querySelectorAll("[data-item-use]").forEach(button=>button.addEventListener("click",()=>useItem(button.dataset.itemUse)));
+    updateItemEffects();
+  }
+  function updateItemEffects(){
+    const effects=document.getElementById("itemEffects");if(!effects)return;
+    const active=state.equippedItems.map(itemDefinition).map(item=>`<span class="item-effect-chip">${item.icon} ${item.effectLabel}</span>`);
+    const remaining=until=>Math.max(0,Math.ceil((until-Date.now())/60000));
+    if(Date.now()<state.boostUntil)active.push(`<span class="item-effect-chip">🧪 Moedas ×${state.boostMult.toFixed(1)} · ${remaining(state.boostUntil)} min</span>`);
+    if(Date.now()<state.luckBoostUntil)active.push(`<span class="item-effect-chip">🍀 Pet Luck +80% · ${remaining(state.luckBoostUntil)} min</span>`);
+    effects.innerHTML=active.length?active.join(""):'<span class="item-effect-chip">Sem bónus de artefactos ativos</span>';
+  }
+  function updateItemAvailability(){
+    const catalog=document.getElementById("itemCatalog");if(!catalog||!document.getElementById("page-items").classList.contains("active"))return;
+    catalog.querySelectorAll("[data-item-buy]").forEach(button=>{
+      const item=itemDefinition(button.dataset.itemBuy);if(!item)return;
+      const owned=state.items[item.id]||0,limit=item.kind==="artifact"?1:item.maxOwned||Infinity,wallet=item.currency==="gems"?state.gems:state.coins;
+      const affordable=wallet>=item.cost&&owned<limit;button.disabled=!affordable;button.classList.toggle("affordable",affordable);
+    });
+  }
+  function buyItem(id){
+    const item=itemDefinition(id);if(!item)return;
+    const owned=state.items[id]||0,limit=item.kind==="artifact"?1:item.maxOwned||Infinity;
+    if(owned>=limit){notify("Já tens a quantidade máxima deste item.",true);return}
+    const wallet=item.currency==="gems"?"gems":"coins";
+    if(state[wallet]<item.cost){notify(`Precisas de ${fmt(item.cost)} ${wallet==="gems"?"Gems":"moedas"}.`,true);return}
+    state[wallet]-=item.cost;state.items[id]=owned+1;
+    notify(`Compraste ${item.name}! ${item.kind==="consumable"?"Está na mochila.":"Encontra-o na mochila para equipar."}`);
+    renderItems();updateHud();saveState()
+  }
+  function toggleItem(id){
+    const item=itemDefinition(id);if(!item||item.kind!=="artifact"||!(state.items[id]>0))return;
+    if(state.equippedItems.includes(id)){state.equippedItems=state.equippedItems.filter(equippedId=>equippedId!==id);notify(`${item.name} desequipado.`)}
+    else if(state.equippedItems.length>=itemSlotLimit()){notify("Todos os espaços de relíquia estão ocupados.",true);return}
+    else{state.equippedItems.push(id);notify(`${item.name} equipado · ${item.effectLabel}.`)}
+    renderItems();updateHud();saveState()
+  }
+  function useItem(id){
+    const item=itemDefinition(id);if(!item||item.kind!=="consumable"||!(state.items[id]>0))return;
+    const now=Date.now();
+    state.items[id]--;
+    if(id==="coin-potion"){state.boostUntil=Math.max(now,state.boostUntil)+120000;state.boostMult=Math.max(2,state.boostMult);notify("Poção de Riqueza ativada · moedas ×2 por 2 minutos!")}
+    else if(id==="luck-potion"){state.luckBoostUntil=Math.max(now,state.luckBoostUntil)+180000;state.luckBoost=.8;notify("Elixir da Sorte ativo · Pet Luck +80% por 3 minutos!")}
+    else if(id==="hatch-ticket"){notify("Bilhete usado · ovo grátis!");hatch(1,0,false,true)}
+    renderItems();updateHud();saveState()
+  }
+  function buyUpgrade(id){const u=upgrades.find(x=>x.id===id);if(!u)return;const cost=upgradeCost(u);if(state.coins<cost){notify("Ainda não tens moedas suficientes.",true);return}state.coins-=cost;state.upgrades[id]=(state.upgrades[id]||0)+1;notify(`${u.name} melhorado para o nível ${state.upgrades[id]}!`);renderShop();updateHud();saveState()}
+  function petData(p){return petPool[p.pool][p.pet]}
+  function renderPets(){
+    const host=document.getElementById("petCards");const filter=document.querySelector("#petFilters .tab.active")?.dataset.filter||"all";const list=state.pets.filter(p=>filter==="all"||(filter==="equipped"?state.equipped.includes(p.id):!state.equipped.includes(p.id)));
+    document.getElementById("petCount").textContent=state.pets.length+" pets · "+state.equipped.length+" equipados";host.innerHTML="";
+    if(!list.length){host.innerHTML='<div class="empty" style="grid-column:1/-1">Ainda não tens pets aqui. Abre um ovo para encontrar o teu primeiro companheiro! 🥚</div>';return}
+    list.forEach(p=>{const d=petData(p);const on=state.equipped.includes(p.id);const el=document.createElement("article");el.className="item-card";el.innerHTML=`<div class="item-top"><div style="display:flex;gap:10px;align-items:center"><div class="pet-icon">${d[1]}</div><div><div class="item-title">${p.name}</div><div class="tiny">Multiplicador ×${p.mult.toFixed(2)}</div></div></div><span class="rarity ${rarityClass(p.rarity)}">${p.rarity.toUpperCase()}</span></div><div class="item-actions" style="margin-top:12px"><span class="tiny">${worlds[p.pool].name}</span><button class="${on?"danger-btn":"equip-btn"}" data-pet="${p.id}">${on?"Desequipar":"Equipar"}</button></div>`;host.appendChild(el)});
+    host.querySelectorAll("[data-pet]").forEach(b=>b.addEventListener("click",()=>togglePet(b.dataset.pet)));
+  }
+  function togglePet(id){if(state.equipped.includes(id)){state.equipped=state.equipped.filter(x=>x!==id);notify("Pet desequipado.");}else{if(state.equipped.length>=petLimit()){notify("Todos os espaços estão ocupados. Compra Extra Pet Equip!",true);return}state.equipped.push(id);notify("Pet equipado! Os teus ganhos aumentaram.");}renderPets();updateHud();saveState()}
+  function rarityRoll(luck){
+    if(Math.random()<.00001)return"Secret";
+    const boost=1+luck*.08+equippedItemEffect("luck")+(Date.now()<state.luckBoostUntil?state.luckBoost:0);let weights=rarityChances.map(([,v],i)=>v*(i>=2?Math.pow(boost,(i-1)*.45):1));const total=weights.reduce((a,b)=>a+b,0);let r=Math.random()*total;
+    for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0)return rarityChances[i][0]}return"Common";
+  }
+  function pickPet(pool){
+    const rarity=rarityRoll(state.upgrades.luck||0);let candidates=petPool[pool].map((p,i)=>({p,i})).filter(x=>x.p[2]===rarity);
+    if(!candidates.length){candidates=petPool[pool].map((p,i)=>({p,i})).filter(x=>x.p[2]==="Common")}
+    const chosen=candidates[Math.floor(Math.random()*candidates.length)];const d=chosen.p;
+    return{id:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random()),pool,pet:chosen.i,name:d[0]==="???"?["Whisper of "+worlds[pool].name,"Unknown Echo","Hidden One"][Math.floor(Math.random()*3)]:d[0],emoji:d[1],rarity:d[2],mult:d[3]}
+  }
+  function renderEggs(){
+    const tabs=document.getElementById("eggWorldTabs");tabs.innerHTML=worlds.filter((_,i)=>state.worldsUnlocked.includes(i)).map((w)=>`<button class="tab ${state.world===worlds.indexOf(w)?"active":""}" data-egg-world="${worlds.indexOf(w)}">${w.icon} ${w.name}</button>`).join("");
+    tabs.querySelectorAll("[data-egg-world]").forEach(b=>b.addEventListener("click",()=>{state.world=Number(b.dataset.eggWorld);renderEggs();updateHud();saveState()}));
+    const w=worlds[state.world],host=document.getElementById("eggCards");host.innerHTML="";
+    const gemEgg={name:"Gem Egg",icon:"💎",cost:25};
+    [ {name:w.egg,icon:w.eggIcon,cost:w.cost,currency:"coins",desc:`Pets exclusivos de ${w.name}. A raridade e o multiplicador dependem do mundo.`}, { ...gemEgg,currency:"gems",desc:"Ovo especial disponível em qualquer mundo, com pets da coleção atual."} ].forEach((egg,index)=>{
+      const card=document.createElement("article");card.className="item-card egg-card";
+      const costText=egg.currency==="gems"?fmt(egg.cost)+" 💎":fmt(egg.cost)+" 🪙";
+      card.innerHTML=`<div class="egg-visual">${egg.icon}</div><div class="item-title">${egg.name}</div><div class="item-desc">${egg.desc}</div><div class="egg-cost">${costText} cada</div><div class="tiny" style="margin-top:5px">Secret: <strong style="color:var(--pink)">1 em 100.000</strong> por ovo.</div><div class="hatch-actions">${[1,3,8].map(n=>`<button class="hatch-btn" data-hatch="${n}" data-kind="${index}">Abrir ${n}${n===1?"":" ovos"}</button>`).join("")}</div>`;
+      host.appendChild(card)
+    });
+    host.querySelectorAll("[data-hatch]").forEach(b=>b.addEventListener("click",()=>hatch(Number(b.dataset.hatch),Number(b.dataset.kind))));
+    if((state.upgrades.speed||0)>=3){const auto=document.createElement("article");auto.className="item-card";auto.innerHTML=`<div class="item-title">🤖 Auto Hatch</div><div class="item-desc">Abre automaticamente um ovo do mundo atual a cada 10 segundos. Usa moedas e para quando não tiveres saldo.</div><button id="autoHatchBtn" class="${state.autoHatch?"danger-btn":"equip-btn"}">${state.autoHatch?"Desativar Auto Hatch":"Ativar Auto Hatch"}</button>`;host.appendChild(auto);document.getElementById("autoHatchBtn").addEventListener("click",()=>{state.autoHatch=!state.autoHatch;renderEggs();saveState();notify(state.autoHatch?"Auto Hatch ativado.":"Auto Hatch desativado.")})}
+  }
+  function hatch(count,kind=0,quiet=false,free=false){
+    const w=worlds[state.world],isGem=kind===1,unit=isGem?25:w.cost;const discount=count===8?.92:count===3?.96:1;const cost=Math.ceil(unit*count*discount);
+    if(!free&&(isGem?state.gems<cost:state.coins<cost)){notify(`Precisas de ${fmt(cost)} ${isGem?"Gems":"moedas"}.`,true);return}
+    if(!free){if(isGem)state.gems-=cost;else state.coins-=cost}
+    const results=[];
+    for(let i=0;i<count;i++){
+      const pool=isGem?Math.max(0,state.world):state.world;const p=pickPet(pool);state.pets.push(p);state.eggsOpened++;results.push(p);
+      const rarity=rarityOrder.indexOf(p.rarity);state.bestRarity=Math.max(state.bestRarity,rarity);
+    }
+    updateQuest("eggs",count);checkAchievements();saveState();updateHud();if(state.sound)playTone(680,.18);if(quiet){const rare=results.find(p=>rarityOrder.indexOf(p.rarity)>=4);if(rare)notify(`Auto hatch: ${rare.rarity} ${rare.name}!`)}else showHatchModal(results)
+  }
+  function showHatchModal(pets){
+    const overlay=document.getElementById("modalOverlay"),host=document.getElementById("modalContent");
+    host.innerHTML=`<div class="modal-icon">${pets.some(p=>rarityOrder.indexOf(p.rarity)>=4)?"✨":"🥚"}</div><h2 id="modalTitle">${pets.length===1?"Ovo aberto!":pets.length+" ovos abertos!"}</h2><p>${pets.some(p=>p.rarity==="Secret")?"Incrível — descobriste um pet Secret!":pets.some(p=>rarityOrder.indexOf(p.rarity)>=4)?"Uma descoberta extraordinária!": "Estes novos companheiros já estão no teu inventário."}</p><div class="hatch-results">${pets.map(p=>`<div class="result-pet ${p.rarity.toLowerCase()}"><span>${p.emoji}</span><strong>${p.name}</strong><small class="${rarityClass(p.rarity)}">${p.rarity.toUpperCase()}</small><small style="margin-top:4px;color:#aeb6cd">×${p.mult.toFixed(2)}</small></div>`).join("")}</div><button class="primary-btn close-modal" id="closeModal">Continuar aventura</button>`;
+    overlay.classList.add("show");document.getElementById("closeModal").onclick=()=>overlay.classList.remove("show");overlay.onclick=e=>{if(e.target===overlay)overlay.classList.remove("show")}
+  }
+  function renderWorlds(){
+    const host=document.getElementById("worldCards");host.innerHTML="";
+    worlds.forEach((w,i)=>{const unlocked=state.worldsUnlocked.includes(i),active=state.world===i;const card=document.createElement("article");card.className="item-card world-card"+(unlocked?"":" locked");card.style.setProperty("--world-glow",w.b);card.innerHTML=`<div class="item-top"><span class="world-icon">${w.icon}</span><span class="badge">${unlocked?active?"A explorar":"Desbloqueado":"🔒 Bloqueado"}</span></div><div class="item-title">${w.name}</div><div class="item-desc">Multiplicador de mundo: <strong style="color:var(--gold)">×${w.mult.toFixed(2)}</strong><br>Ovo exclusivo: ${w.egg}</div><div class="item-actions"><span class="tiny">${unlocked?"Pronto para explorar":`Desbloqueia com ${fmt(w.unlock)} moedas ganhas`}</span>${unlocked&&!active?`<button class="equip-btn" data-world="${i}">Viajar</button>`:""}</div>`;host.appendChild(card)});
+    document.getElementById("worldCount").textContent=state.worldsUnlocked.length+" / "+worlds.length+" desbloqueados";
+    host.querySelectorAll("[data-world]").forEach(b=>b.addEventListener("click",()=>{state.world=Number(b.dataset.world);notify(`Bem-vindo a ${worlds[state.world].name}!`);updateHud();renderWorlds();saveState()}));
+  }
+  function renderRebirth(){
+    const cost=rebirthCost();document.getElementById("rebirthCountBig").textContent=fmt(state.rebirths);document.getElementById("rebirthTier").textContent=`Estágio ${state.rebirths} · ${rebirthTitle()}`;
+    document.getElementById("rebirthCostBig").textContent=fmt(cost)+" moedas";document.getElementById("rebirthRewardBig").textContent=`+${fmt(rebirthGems())} 💎 · ×${(1+(state.rebirths+1)*.5).toFixed(1)}`;
+    document.getElementById("rebirthDescription").textContent=`Tens ${state.rebirths} Rebirths e um multiplicador permanente de ×${(1+state.rebirths*.5).toFixed(2)}. Cada Rebirth seguinte requer ${fmt(cost)} moedas.`;
+    const b=document.getElementById("rebirthButton");b.disabled=state.coins<cost;b.textContent=state.coins>=cost?"♻️ RENASCER":"Precisas de "+fmt(cost-state.coins)+" mais moedas";
+    b.onclick=doRebirth;
+    const milestones=[1,5,10,25,50,100];document.getElementById("rebirthTiers").innerHTML=milestones.map(n=>`<span style="display:inline-block;margin:5px 8px 5px 0;color:${state.rebirths>=n?"var(--cyan)":"var(--muted)"}">${state.rebirths>=n?"✓":"○"} ${n} Rebirths · ${n===1?"Awakened":n===5?"Veteran":n===10?"Cosmic Reborn":n===25?"Void Ascendant":n===50?"Eternity Keeper":"Infinity Walker"}</span>`).join("");
+  }
+  function doRebirth(){
+    const cost=rebirthCost();if(state.coins<cost){notify("Ainda não tens moedas suficientes.",true);return}
+    const oldCoins=state.coins,reward=rebirthGems();state.coins=0;state.rebirths++;state.gems+=reward;state.upgrades={};state.autoHatch=false;
+    showRebirthModal(oldCoins);checkAchievements();updateHud();renderRebirth();saveState()
+  }
+  function showRebirthModal(coins){
+    const overlay=document.getElementById("modalOverlay"),host=document.getElementById("modalContent");
+    host.innerHTML=`<div class="modal-icon">♻️</div><h2 id="modalTitle">Renasceste!</h2><p>Deixaste para trás ${fmt(coins)} moedas e os upgrades normais. Ganhaste <strong style="color:var(--cyan)">+${fmt(rebirthGems())} Gems</strong> e o teu multiplicador permanente aumentou para <strong>×${(1+state.rebirths*.5).toFixed(2)}</strong>.</p><button class="primary-btn close-modal" id="closeModal">Continuar mais forte ✨</button>`;
+    overlay.classList.add("show");document.getElementById("closeModal").onclick=()=>overlay.classList.remove("show");overlay.onclick=e=>{if(e.target===overlay)overlay.classList.remove("show")}
+  }
+  function renderAchievements(){
+    const host=document.getElementById("achievementCards");host.innerHTML="";
+    achievements.forEach(a=>{const done=state.achievements.includes(a.id),card=document.createElement("article");card.className="item-card achieve-card"+(done?" done":"");card.innerHTML=`<div class="item-top"><div><div class="item-title">${done?"🏆":"🔒"} ${a.name}</div><div class="item-desc">${a.desc}</div></div><span class="badge">${done?"Concluída":"Em progresso"}</span></div><div class="achieve-reward">Recompensa: ${a.reward.coins?fmt(a.reward.coins)+" 🪙 ":""}${a.reward.gems?fmt(a.reward.gems)+" 💎":""}</div>`;host.appendChild(card)});
+    document.getElementById("achieveCount").textContent=state.achievements.length+" / "+achievements.length;updateQuestUI();
+  }
+  function updateQuestUI(){
+    const q=state.quest;if(!q)return;const labels={clicks:"Clica no cristal",eggs:"Abre ovos",coins:"Ganha moedas"};const host=document.getElementById("dailyQuest");if(!host)return;host.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><strong>${labels[q.type]} · ${fmt(Math.min(q.progress,q.target))} / ${fmt(q.target)}</strong><span class="achieve-reward">+5 💎</span></div><div class="progress"><i style="width:${pct(q.progress/q.target*100)}%"></i></div><div class="tiny" style="margin-top:6px">${q.claimed?"Recompensa da missão recebida!":"Missão diária · renova à meia-noite."}</div>`;const b=document.getElementById("dailyClaim");if(b){b.disabled=q.claimed||q.progress<q.target;b.textContent=q.claimed?"Recompensa recolhida":q.progress>=q.target?"Recolher 5 Gems":"Completa a missão diária"}renderLoginReward()
+  }
+  function renderCodes(){const count=state.usedCodes.length;document.getElementById("usedCodes").textContent=count?`${count} código${count===1?"":"s"} resgatado${count===1?"":"s"}.`:"Ainda não resgataste códigos."}
+  function redeemCode(){
+    const input=document.getElementById("codeInput"),code=input.value.trim().toUpperCase(),feedback=document.getElementById("codeFeedback");if(!code){feedback.textContent="Escreve um código primeiro.";return}
+    if(state.usedCodes.includes(code)){feedback.textContent="Este código já foi resgatado.";notify("Este código já foi usado.",true);return}
+    const codes={
+      REBIRTH:()=>{state.gems+=25;return"25 Gems"},
+      CRYSTAL:()=>{awardCoins(5000);return"5.000 moedas"},
+      LAUNCH:()=>{awardCoins(2000);state.boostUntil=Date.now()+10*60*1000;state.boostMult=2;return"2.000 moedas e boost ×2 por 10 minutos"},
+      MYSTERY:()=>{const p=petPool[0][7];state.pets.push({id:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random()),pool:0,pet:7,name:"Launch Star",emoji:p[1],rarity:p[2],mult:p[3]});state.bestRarity=Math.max(state.bestRarity,rarityOrder.indexOf(p[2]));return"pet exclusivo Launch Star (Divine)"},
+      RELEASE:()=>{const p=petPool[0][7];state.pets.push({id:(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random()),pool:0,pet:7,name:"Release Star",emoji:p[1],rarity:p[2],mult:10});state.bestRarity=Math.max(state.bestRarity,rarityOrder.indexOf(p[2]));return"pet exclusivo Release Star (×10)"},
+      FREEEGG:()=>{const p=pickPet(state.world);state.pets.push(p);state.eggsOpened++;state.bestRarity=Math.max(state.bestRarity,rarityOrder.indexOf(p.rarity));return"ovo grátis"}
+    };
+    if(!codes[code]){feedback.textContent="Código inválido. Confirma a escrita e tenta novamente.";notify("Código inválido.",true);return}
+    const reward=codes[code]();state.usedCodes.push(code);feedback.textContent=`Código resgatado! Recebeste ${reward}.`;input.value="";notify("🎁 Código resgatado: "+reward);checkWorldUnlocks();checkAchievements();renderCodes();updateHud();saveState()
+  }
+  function renderSettings(){
+    const sound=document.getElementById("soundToggle"),motion=document.getElementById("motionToggle");sound.classList.toggle("on",state.sound);sound.setAttribute("aria-checked",String(state.sound));motion.classList.toggle("on",state.reducedMotion);motion.setAttribute("aria-checked",String(state.reducedMotion));document.body.classList.toggle("reduced-motion",state.reducedMotion);
+    document.getElementById("allStats").innerHTML=`<div class="stat-row"><span>Cliques totais</span><strong>${fmt(state.totalClicks)}</strong></div><div class="stat-row"><span>Moedas ganhas ao longo da aventura</span><strong>${fmt(state.lifetimeCoins)}</strong></div><div class="stat-row"><span>Ovos abertos</span><strong>${fmt(state.eggsOpened)}</strong></div><div class="stat-row"><span>Pets descobertos</span><strong>${state.pets.length}</strong></div><div class="stat-row"><span>Conquistas</span><strong>${state.achievements.length} / ${achievements.length}</strong></div><div class="stat-row"><span>Mundo atual</span><strong>${worlds[state.world].name}</strong></div>`;
+  }
+  function dailyClaim(){
+    const q=state.quest;if(q.claimed||q.progress<q.target){notify("Completa primeiro a missão diária.",true);return}
+    q.claimed=true;state.gems+=5;notify("Missão diária concluída! +5 Gems 💎");updateHud();renderAchievements();saveState()
+  }
+  function loginReward(){
+    const today=dateKey(new Date()),yesterday=yesterdayKey();
+    if(state.lastLogin===today){notify("Já recolheste a recompensa de login de hoje.",true);return}
+    state.loginStreak=state.lastLogin===yesterday?state.loginStreak+1:1;
+    state.lastLogin=today;const day=(state.loginStreak-1)%7;
+    const rewards=[{coins:100},{gems:5},{coins:500},{gems:10},{coins:1500},{gems:15},{gems:25}];
+    const reward=rewards[day];if(reward.coins)awardCoins(reward.coins);if(reward.gems)state.gems+=reward.gems;
+    notify(`Recompensa de login · Dia ${day+1}: ${reward.coins?fmt(reward.coins)+" moedas":fmt(reward.gems)+" Gems"}!`);checkWorldUnlocks();checkAchievements();updateHud();renderAchievements();saveState()
+  }
+  function renderLoginReward(){
+    const today=dateKey(new Date()),yesterday=yesterdayKey();
+    const claimed=state.lastLogin===today,streak=state.lastLogin===yesterday?state.loginStreak+1:1,day=(streak-1)%7;
+    const rewards=[{coins:100},{gems:5},{coins:500},{gems:10},{coins:1500},{gems:15},{gems:25}],r=rewards[day];
+    document.getElementById("loginReward").textContent=claimed?`Recompensa recolhida hoje · Sequência de ${state.loginStreak} dia${state.loginStreak===1?"":"s"}. Volta amanhã.`:`Dia ${day+1} da sequência · ${r.coins?fmt(r.coins)+" moedas":fmt(r.gems)+" Gems"} · A sequência reinicia após um dia sem recolher.`;
+    const b=document.getElementById("loginClaim");b.disabled=claimed;b.textContent=claimed?"Recompensa recolhida":"Recolher recompensa de hoje"
+  }
+  function renderAll(){document.body.classList.toggle("reduced-motion",state.reducedMotion);updateHud();ensureQuest();renderAchievements()}
+  function offlineEarnings(){
+    const last=Number(state.lastSaved)||Date.now();const seconds=Math.min(8*60*60,Math.max(0,(Date.now()-last)/1000));
+    if(seconds>30&&state.upgrades.auto){const amount=autoGain()*seconds;awardCoins(amount);notify(`Enquanto estiveste fora, ganhaste ${fmt(amount)} moedas!`,false)}
+  }
+  function exportSave(){
+    try{saveState();const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="rebirth-clicker-save.json";a.click();URL.revokeObjectURL(url);notify("Cópia de segurança exportada.")}catch(error){console.error("Falha ao exportar:",error);notify("Não foi possível exportar o progresso.",true)}
+  }
+  function importSave(file){
+    if(!file)return;const reader=new FileReader();reader.onload=()=>{try{
+      const parsed=JSON.parse(reader.result),isNonNegativeNumber=n=>Number.isFinite(Number(n))&&Number(n)>=0;
+      if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)||!["coins","gems","rebirths","lifetimeCoins","totalClicks","eggsOpened"].every(k=>isNonNegativeNumber(parsed[k]))||!parsed.upgrades||typeof parsed.upgrades!=="object"||Array.isArray(parsed.upgrades)||!Array.isArray(parsed.pets)||!Array.isArray(parsed.equipped)||!Array.isArray(parsed.worldsUnlocked)||!Array.isArray(parsed.achievements)||!Array.isArray(parsed.usedCodes))throw new Error("Ficheiro de progresso inválido.");
+      if(Object.values(parsed.upgrades).some(level=>!Number.isSafeInteger(level)||level<0))throw new Error("Nível de upgrade inválido.");
+      const savedItems=parsed.items||{};
+      if(typeof savedItems!=="object"||Array.isArray(savedItems)||Object.entries(savedItems).some(([id,count])=>!itemDefinition(id)||!Number.isSafeInteger(count)||count<0||(itemDefinition(id).maxOwned&&count>itemDefinition(id).maxOwned)||(itemDefinition(id).kind==="artifact"&&count>1)))throw new Error("Inventário de itens inválido.");
+      const equippedItems=parsed.equippedItems||[],slotLimit=2+(savedItems["slot-expansion"]||0);
+      if(!Array.isArray(equippedItems)||equippedItems.length>slotLimit||new Set(equippedItems).size!==equippedItems.length||equippedItems.some(id=>itemDefinition(id)?.kind!=="artifact"||!(savedItems[id]>0)))throw new Error("Artefactos equipados inválidos.");
+      const ids=new Set();
+      for(const pet of parsed.pets){if(!pet||typeof pet.id!=="string"||!/^[\w.-]{1,80}$/.test(pet.id)||ids.has(pet.id)||!Number.isInteger(pet.pool)||!petPool[pet.pool]||!Number.isInteger(pet.pet)||!petPool[pet.pool][pet.pet])throw new Error("Inventário de pets inválido.");ids.add(pet.id);const d=petPool[pet.pool][pet.pet],codePet=pet.pool===0&&pet.pet===7&&["Launch Star","Release Star"].includes(pet.name),validName=pet.name===d[0]||(d[0]==="???"&&["Whisper of "+worlds[pet.pool].name,"Unknown Echo","Hidden One"].includes(pet.name))||codePet,validMultiplier=pet.mult===d[3]||(pet.name==="Release Star"&&pet.mult===10);if(!validName||pet.emoji!==d[1]||pet.rarity!==d[2]||!validMultiplier)throw new Error("Dados de pet incompatíveis.");}
+      const quest=parsed.quest;
+      if(!quest||!["clicks","eggs","coins"].includes(quest.type)||!isNonNegativeNumber(quest.progress)||!Number.isFinite(Number(quest.target))||Number(quest.target)<=0||typeof quest.claimed!=="boolean"||parsed.equipped.length>10||new Set(parsed.equipped).size!==parsed.equipped.length||parsed.equipped.some(id=>!ids.has(id))||parsed.worldsUnlocked.some(i=>!Number.isInteger(i)||i<0||i>=worlds.length)||new Set(parsed.worldsUnlocked).size!==parsed.worldsUnlocked.length||!parsed.worldsUnlocked.includes(0)||!Number.isInteger(parsed.world)||!parsed.worldsUnlocked.includes(parsed.world)||!isNonNegativeNumber(parsed.boostUntil)||!Number.isFinite(Number(parsed.boostMult))||Number(parsed.boostMult)<=0)throw new Error("Missão, mundos ou pets equipados inválidos.");
+      localStorage.setItem(SAVE_KEY,JSON.stringify(parsed));state=emptyState();loadState();ensureQuest();renderAll();notify("Progresso importado com sucesso!");saveState()
+    }catch(error){console.error("Falha ao importar:",error);notify("Ficheiro inválido ou incompatível. O progresso atual foi preservado.",true)}};reader.onerror=()=>notify("Não foi possível ler o ficheiro.",true);reader.readAsText(file)
+  }
+  function resetGame(){
+    if(!confirm("Tens a certeza que queres reiniciar? Todo o progresso guardado será apagado."))return;
+    try{localStorage.removeItem(SAVE_KEY);state=emptyState();ensureQuest();renderAll();setPage("play");notify("A tua aventura recomeçou.");saveState()}catch(error){console.error("Falha ao reiniciar:",error);notify("Não foi possível apagar o progresso.",true)}
+  }
+  document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+  document.getElementById("crystal").addEventListener("click",clickCrystal);
+  document.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!e.target.matches("input,button,textarea,select")&&!document.getElementById("modalOverlay").classList.contains("show")){e.preventDefault();clickCrystal()}});
+  document.getElementById("petFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;document.querySelectorAll("#petFilters .tab").forEach(x=>x.classList.toggle("active",x===b));renderPets()});
+  document.getElementById("redeemCode").addEventListener("click",redeemCode);document.getElementById("codeInput").addEventListener("keydown",e=>{if(e.key==="Enter")redeemCode()});
+  document.getElementById("dailyClaim").addEventListener("click",dailyClaim);
+  document.getElementById("loginClaim").addEventListener("click",loginReward);
+  document.getElementById("itemFilters").addEventListener("click",e=>{const b=e.target.closest("[data-item-filter]");if(!b)return;document.querySelectorAll("#itemFilters .tab").forEach(tab=>tab.classList.toggle("active",tab===b));renderItems()});
+  document.getElementById("soundToggle").addEventListener("click",()=>{state.sound=!state.sound;renderSettings();saveState()});
+  document.getElementById("soundBtn").addEventListener("click",()=>{state.sound=!state.sound;renderSettings();document.getElementById("soundBtn").textContent=state.sound?"🔊":"🔇";saveState()});
+  document.getElementById("motionToggle").addEventListener("click",()=>{state.reducedMotion=!state.reducedMotion;renderSettings();saveState()});
+  document.getElementById("saveNow").addEventListener("click",()=>{saveState();notify("Progresso guardado neste dispositivo.")});
+  document.getElementById("exportSave").addEventListener("click",exportSave);
+  document.getElementById("importSaveBtn").addEventListener("click",()=>document.getElementById("importSave").click());
+  document.getElementById("importSave").addEventListener("change",e=>importSave(e.target.files[0]));
+  document.getElementById("resetSave").addEventListener("click",resetGame);
+  loadState();ensureQuest();offlineEarnings();renderAll();document.getElementById("soundBtn").textContent=state.sound?"🔊":"🔇";saveState();
+  let lastTick=Date.now();setInterval(()=>{const now=Date.now(),dt=Math.min(2,(now-lastTick)/1000);lastTick=now;if(state.upgrades.auto>0){const gain=autoGain()*dt;awardCoins(gain);checkWorldUnlocks()}if(state.autoHatch&&(state.upgrades.speed||0)>=3&&now-(state.lastAutoHatch||0)>autoHatchInterval()&&state.coins>=worlds[state.world].cost){state.lastAutoHatch=now;hatch(1,0,true)}checkAchievements();updateHud()},1000);
+  setInterval(saveState,10000);document.addEventListener("visibilitychange",()=>{if(document.hidden)saveState()});window.addEventListener("beforeunload",saveState);
+})();
+</script>
+</body>
+</html>
